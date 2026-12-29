@@ -18,7 +18,7 @@ on:
 jobs:
   build:
     name: Build tar file
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       GITHUB_TOKEN: ${{ secrets.ACTION_TOKEN }}
 
@@ -26,10 +26,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: update source and add binfmts
+      - name: Set up QEMU user-mode emulation
         run: |
-          sudo apt update -y && sudo apt install qemu-user-static qemu-user arch-test systemd
+          sudo apt-get update
+          sudo apt-get install -y qemu-user qemu-user-binfmt arch-test
           sudo systemctl restart systemd-binfmt
+          arch-test
 
       - name: pull deepin docker
         run: docker pull linuxdeepin/deepin:beige
