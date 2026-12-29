@@ -1,1 +1,2 @@
 deb https://community-packages.deepin.com/beige/ crimson main commercial community
+deb https://ci.deepin.com/repo/deepin/deepin-community/stable/ crimson/2700 main commercial community
