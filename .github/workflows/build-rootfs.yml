@@ -19,8 +19,8 @@ jobs:
   build:
     name: Build tar file
     runs-on: ubuntu-26.04
-    env:
-      GITHUB_TOKEN: ${{ secrets.ACTION_TOKEN }}
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -50,9 +50,10 @@ jobs:
         run: echo "VERSION=$(cat version.txt)" >> $GITHUB_ENV
 
       - name: Upload file to release
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: "marvinpinto/action-automatic-releases@latest"
         with:
-          repo_token: "${{ env.GITHUB_TOKEN }}"
+          repo_token: ${{ github.token }}
           automatic_release_tag: "v${{ env.VERSION }}"
           prerelease: true
           title: "v${{ env.VERSION }}"
